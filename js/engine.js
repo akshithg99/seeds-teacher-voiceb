@@ -61,6 +61,8 @@ export class Engine {
     this.lastError = "";
     this.inflight = new Set();
     this.listeners = new Set();
+    // shortcut: chapter 5 got its recording on 9 Dec 2026, so its lessons planned before then were saved with no audio; drop this once testers have planned again
+    for (const l of this.st.lessons) if (l.chapterId === "6-measure" && l.tikOnly && !l.audio.length) this.updateLesson(l.id, (x) => ({ ...x, tikOnly: false, audio: [this.syncedClip(this.chapterOf(x))] }));
     this.refresh();
   }
 

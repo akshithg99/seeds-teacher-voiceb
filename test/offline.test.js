@@ -360,6 +360,15 @@ test("a chapter recording synced from Content Studio is offered for every topic 
   assert.ok(e.lesson().audio[0].approved);
 });
 
+test("a chapter 5 lesson planned before its recording came gets the recording", () => {
+  const s = new Store(null);
+  s.state.lessons = [{ id: "old", chapterId: "6-measure", classNum: 6, tikOnly: true, audio: [] }, { id: "mine", chapterId: "6-world", classNum: 6, tikOnly: true, audio: [] }];
+  const x = new Engine(s, new ContentGenerator(new Claude("")), noAudio);
+  const [old, mine] = x.st.lessons;
+  assert.ok(!old.tikOnly && old.audio[0].src === "audio/c6-science-5.mp3" && !old.audio[0].approved);
+  assert.ok(mine.tikOnly && !mine.audio.length, "a teacher who chose no audio keeps that");
+});
+
 test("every recorded chapter's Content Studio TIK has one concept step per topic, with no suggestions left", () => {
   // a recording can come without a TIK (class 6 chapter 5); that TIK is drafted when planned
   for (const ch of Curriculum.chapters.filter((c) => c.audio && c.syncedTik)) {
