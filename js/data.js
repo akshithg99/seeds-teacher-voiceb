@@ -135,6 +135,7 @@ const chapters = [
       t("6-measure-2", "Measuring length correctly", ["Start measuring from the zero mark.", "Keep the measuring scale along the length being measured."], ["Why should we start measuring from the zero mark?"]),
       t("6-measure-3", "Types of motion", ["Linear motion is along a straight line.", "Circular motion is along a circle.", "Periodic motion repeats itself after a fixed time."], ["What kind of motion does a swing have?"]),
     ],
+    audio: csAudio("c6-science-5.mp3", 1.5), // an English audio summary, 90 seconds
   },
   {
     id: "6-temp", classNum: 6, subject: SUBJECT, number: 7, name: "Temperature and its Measurement",

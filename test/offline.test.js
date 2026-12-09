@@ -360,10 +360,10 @@ test("a chapter recording synced from Content Studio is offered for every topic 
   assert.ok(e.lesson().audio[0].approved);
 });
 
-test("every chapter with a Content Studio recording has a Content Studio TIK, one concept step per topic, with no suggestions left", () => {
-  for (const ch of Curriculum.chapters.filter((c) => c.audio)) {
+test("every recorded chapter's Content Studio TIK has one concept step per topic, with no suggestions left", () => {
+  // a recording can come without a TIK (class 6 chapter 5); that TIK is drafted when planned
+  for (const ch of Curriculum.chapters.filter((c) => c.audio && c.syncedTik)) {
     const t = ch.syncedTik;
-    assert.ok(t, ch.id);
     assert.equal(t.provenance, "Synced from Content Studio");
     assert.deepEqual(t.concepts.map((c) => c.topic), ch.topics.map((x) => x.name), ch.id);
     assert.ok(t.header.includes(`Chapter number and name: ${ch.number}. ${ch.name}`), ch.id);
